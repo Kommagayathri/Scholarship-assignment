@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradPilots Scholarship Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <div class="header">
+        <h1 class="header-title"><strong>GradPilots</strong> Scholarship Finder</h1>
+    </div>
+
+    
+    
+    <div class="main-layout">
+
+        
+        <aside class="sidebar">
+            <div class="filters-label">FILTERS</div>
+
+            
+            <div class="filter-group">
+                <div class="filter-group-title">
+                    <span class="icon">🌐</span>
+                    <span>Country</span>
+                </div>
+                <div id="countryFilters"></div>
+            </div>
+
+            
+            <div class="filter-group">
+                <div class="filter-group-title">
+                    <span class="icon">🎓</span>
+                    <span>Stream</span>
+                </div>
+                <div id="streamFilters"></div>
+            </div>
+
+            
+            <div class="filter-group">
+                <div class="filter-group-title">
+                    <span class="icon">🖥️</span>
+                    <span>Level</span>
+                </div>
+                <div id="levelFilters"></div>
+            </div>
+
+            
+            <div class="filter-group">
+                <div class="filter-group-title">
+                    <span class="icon">🔒</span>
+                    <span>Deadline</span>
+                </div>
+                <select class="deadline-select" id="deadlineFilter">
+                    <option value="all">Select Date</option>
+                    <option value="this-month">This Month</option>
+                    <option value="this-quarter">This Quarter</option>
+                    <option value="next-quarter">Next Quarter</option>
+                </select>
+            </div>
+
+            
+            <div class="filter-actions">
+                <button class="btn-reset" onclick="resetFilters()">Reset Filters</button>
+                <button class="btn-apply" onclick="applyFilters()">Apply</button>
+            </div>
+        </aside>
+
+       
+        <div class="content">
+
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalCount">0</span>
+                    <span class="stat-label">Scholarships</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="fundingCount">0</span>
+                    <span class="stat-label">Full Funding</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="deadlineCount">0</span>
+                    <span class="stat-label">Deadlines This Quarter</span>
+                </div>
+            </div>
+
+            
+            <div class="controls-bar">
+                <div class="view-tabs">
+                    <button class="view-tab active" onclick="setView('cards', this)">
+                        <span class="tab-icon">⊞</span> Cards
+                    </button>
+                    <button class="view-tab" onclick="setView('table', this)">
+                        <span class="tab-icon">☰</span> Table
+                    </button>
+                    <button class="view-tab" onclick="setView('map', this)">
+                        <img src="images/map.png" class="tab-icon"> Map
+                    </button>
+                </div>
+                <div class="sort-row">
+                    <span class="sort-label">Sort by:</span>
+                    <select class="sort-select" id="sortSelect" onchange="sortScholarships(this.value)">
+                        <option value="relevance">Relevance</option>
+                        <option value="amount-high">Amount (High to Low)</option>
+                        <option value="amount-low">Amount (Low to High)</option>
+                        <option value="deadline">Deadline</option>
+                    </select>
+                </div>
+            </div>
+
+           
+            <div class="cards-grid" id="cardsGrid"></div>
+
+           
+            <div class="load-more-wrap">
+                <button class="load-more-btn">Load More</button>
+            </div>
+
+        </div>
+    </div>
+
+   
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
